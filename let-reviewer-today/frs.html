@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LET Reviewer Today: Functional Requirements Specification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<h1>LET Reviewer Today: Functional Requirements Specification</h1>
+
+<p><strong>Product:</strong> LET Reviewer Today (Android)<br>
+<strong>Applies to:</strong> 1.0.3, version code 4 · package <code>com.letreviewertoday.app</code><br>
+<strong>Document version:</strong> 1.0 · 2026-11-30<br>
+<strong>Status:</strong> Baseline for closed testing</p>
+
+<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.3 (4) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
+
+<h2>1. Introduction</h2>
+
+<h3>1.1 Purpose</h3>
+
+<p>This document lists what the app is required to do, so that testers can check its behaviour against a written baseline. Every requirement has a unique ID; quote it when reporting a finding (for example &quot;FR-MOCK-09 fails: the timer kept running after I left&quot;). For how to join and what to try first, see the [tester guide](<a href="https://sventlasic.github.io/let-reviewer-today/tester-guide.html">https://sventlasic.github.io/let-reviewer-today/tester-guide.html</a>).</p>
+
+<h3>1.2 Scope</h3>
+
+<p>LET Reviewer Today is a free Android study app for the Philippine Licensure Examination for Professional Teachers (LET): Elementary, Secondary English and Secondary Mathematics. It offers practice questions with explanations, timed mock exams, short lessons (&quot;reviewers&quot;) and progress tracking. There is no account, no paid tier and no backend: study data stays on the phone, and the app is funded by ads.</p>
+
+<h3>1.3 Intended audience</h3>
+
+<p>Testers, the developer, and anyone checking that the app is complete. Section 3 is the part to test; Sections 2 and 4 give the context needed to judge whether behaviour is correct.</p>
+
+<h3>1.4 Definitions</h3>
+
+<div class="table"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td><strong>Exam</strong></td><td>What the user is preparing for: Elementary, Secondary English or Secondary Mathematics</td></tr>
+  <tr><td><strong>Test</strong></td><td>A part of the LET that is rated on its own: General Education, Professional Education, and for Secondary the major</td></tr>
+  <tr><td><strong>Subject</strong></td><td>A part of a test, such as Filipino or Assessment of Learning</td></tr>
+  <tr><td><strong>TOS area</strong></td><td>A part of a test in the official table of specifications, with its own number of items</td></tr>
+  <tr><td><strong>Practice set</strong></td><td>A quiz of up to 20 questions, answered one at a time with immediate feedback</td></tr>
+  <tr><td><strong>Mock exam</strong></td><td>A timed exam with feedback only after submitting: full, quick, or one test only</td></tr>
+  <tr><td><strong>Reviewer / lesson</strong></td><td>A short study note for one topic, with a &quot;Practice this topic&quot; button</td></tr>
+  <tr><td><strong>House banner</strong></td><td>A banner for one of our own apps, shown in an ad slot when no ad is available</td></tr>
+  <tr><td><strong>Full-screen ad</strong></td><td>The one ad that covers the screen, possible only after a finished mock exam</td></tr>
+</tbody></table></div>
+
+<h3>1.5 Requirement conventions</h3>
+
+<ul>
+  <li><strong>Shall</strong> marks a requirement. Each is written so that it can be passed or failed.</li>
+  <li><strong>Priority:</strong> <strong>M</strong> must (blocks launch), <strong>S</strong> should, <strong>C</strong> could.</li>
+  <li>Requirements marked <strong>(dev)</strong> need the developer's tools, for example a simulated answer from Google Play. Testers can skip them.</li>
+  <li>IDs are stable. A withdrawn requirement keeps its ID retired, so a gap in numbering is not a finding.</li>
+</ul>
+
+<h2>2. Overall description</h2>
+
+<h3>2.1 Operating environment</h3>
+
+<ul>
+  <li>Android 7.0 or newer, phones and tablets, portrait orientation.</li>
+  <li>Distributed through Google Play. Testing builds show Google <strong>test</strong> ads only.</li>
+  <li>An internet connection is needed only for ads, for the age check where a law requires one, and for downloading new questions, lessons and house banners. Everything else works offline.</li>
+</ul>
+
+<h3>2.2 Constraints</h3>
+
+<div class="table"><table>
+<thead><tr><th>#</th><th>Constraint</th></tr></thead>
+<tbody>
+  <tr><td>C-1</td><td>No account or sign-in of any kind.</td></tr>
+  <tr><td>C-2</td><td>Answers, scores, bookmarks and settings are stored only on the phone and never sent anywhere.</td></tr>
+  <tr><td>C-3</td><td>No iOS version.</td></tr>
+  <tr><td>C-4</td><td>The app is an independent study aid, not affiliated with the Professional Regulation Commission (PRC) or the Board for Professional Teachers, and says so.</td></tr>
+  <tr><td>C-5</td><td>A question's ID never changes and is never reused, because progress is stored against it.</td></tr>
+  <tr><td>C-6</td><td>The questions are original. None are copied from board exams or from other reviewers.</td></tr>
+  <tr><td>C-7</td><td>The app is for adults (18 or over).</td></tr>
+</tbody></table></div>
+
+<h3>2.3 Exam formats</h3>
+
+<p>Question counts follow the official table of specifications. Times follow the PRC program of the September 20, 2026 examination; the full exam adds the tests together, without the breaks.</p>
+
+<div class="table"><table>
+<thead><tr><th>Mock exam</th><th>Elementary</th><th>Secondary English</th><th>Secondary Mathematics</th></tr></thead>
+<tbody>
+  <tr><td>General Education only</td><td>150 questions, 2 hours</td><td>150 questions, 2 hours</td><td>150 questions, 2 hours</td></tr>
+  <tr><td>Professional Education only</td><td>150 questions, 3 hours</td><td>150 questions, 3 hours</td><td>150 questions, 3 hours</td></tr>
+  <tr><td>Major only</td><td>(none)</td><td>150 questions, 3 hours 30 minutes</td><td>120 questions, 3 hours 30 minutes</td></tr>
+  <tr><td><strong>Full exam</strong></td><td><strong>300 questions, 5 hours</strong></td><td><strong>450 questions, 8 hours 30 minutes</strong></td><td><strong>420 questions, 8 hours 30 minutes</strong></td></tr>
+  <tr><td>Quick exam (our own format)</td><td>50 questions, 1 hour</td><td>50 questions, 1 hour</td><td>50 questions, 1 hour</td></tr>
+</tbody></table></div>
+
+<h3>2.4 Rating</h3>
+
+<div class="table"><table>
+<thead><tr><th></th><th>General Education</th><th>Professional Education</th><th>Major</th></tr></thead>
+<tbody>
+  <tr><td>Elementary</td><td>40%</td><td>60%</td><td>(none)</td></tr>
+  <tr><td>Secondary</td><td>20%</td><td>40%</td><td>40%</td></tr>
+</tbody></table></div>
+
+<p>Each test is rated on its own, and the ratings are averaged with these weights. <strong>To pass: an average of 75% or more, and no test below 50%.</strong> Shown percentages are rounded down, so 74.9% never shows as 75%.</p>
+
+<h2>3. Functional requirements</h2>
+
+<h3>3.1 First run and navigation: FR-NAV</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-NAV-01</td><td>On first launch the app shall show a welcome screen describing the app and asking which exam the user is taking: Elementary (selected by default), Secondary English or Secondary Mathematics, each with what it covers.</td><td>M</td></tr>
+  <tr><td>FR-NAV-02</td><td>The welcome screen shall link to the Terms of Service and Privacy Policy and state that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
+  <tr><td>FR-NAV-03</td><td>Tapping <strong>Start reviewing</strong> shall save the chosen exam and open Home; the welcome screen shall not appear again on later launches.</td><td>M</td></tr>
+  <tr><td>FR-NAV-04</td><td>The app shall have four tabs: Home, Reviewers, Practice, Progress.</td><td>M</td></tr>
+  <tr><td>FR-NAV-05</td><td>On Home and on the welcome screen, pressing Back once shall show &quot;Press back again to exit&quot;; a second press within 2 seconds shall close the app.</td><td>S</td></tr>
+  <tr><td>FR-NAV-06</td><td>Leaving the app while its launch screen shows, then reopening it, shall neither lock the phone nor leave the logo on screen.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.2 Home: FR-HOME</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-HOME-01</td><td>Home shall show the current exam, which can be changed from its button; changing it shall keep all progress.</td><td>M</td></tr>
+  <tr><td>FR-HOME-02</td><td>Home shall show today's goal as &quot;X of Y questions&quot; with a progress bar (&quot;Goal reached: X today&quot; once reached), and the current day streak (or &quot;No streak yet&quot;).</td><td>M</td></tr>
+  <tr><td>FR-HOME-03</td><td>The goal card button shall read <strong>Start practice</strong> before any answer today and <strong>Practice more</strong> afterwards, and start a new mixed practice set. Practice sets are not resumed.</td><td>M</td></tr>
+  <tr><td>FR-HOME-04</td><td>Home shall show a <strong>Start mock exam</strong> button and one card per subject, grouped under General Education, Professional Education and, for Secondary, the major. Tapping a card starts a practice set in that subject.</td><td>M</td></tr>
+  <tr><td>FR-HOME-05</td><td>&quot;% done&quot; on a card shall be the share of that subject's questions answered at least once.</td><td>S</td></tr>
+  <tr><td>FR-HOME-06</td><td>Below the subjects, Home shall show the number of questions available for the current exam, including downloaded questions once they are in use.</td><td>C</td></tr>
+</tbody></table></div>
+
+<h3>3.3 Practice: FR-PRAC</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-PRAC-01</td><td>The Practice tab shall offer <strong>Mixed practice</strong>, <strong>Practice all</strong> beside each test, and each subject with its share answered. A set shall hold up to 20 questions and only questions of the current exam and of the test or subject chosen.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-02</td><td>Questions shall be chosen in this priority: never answered, then answered wrong last time, then answered longest ago. The chosen questions are shuffled.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-03</td><td>The four choices shall be shown in a new random order each time a question appears in practice.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-04</td><td>After the user taps a choice, the app shall mark the user's choice and the correct answer, show &quot;Correct&quot; or &quot;Not quite&quot; with the explanation, and not allow changing the answer.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-05</td><td>Under every explanation there shall be <strong>Report a problem with this question</strong> (see FR-SET-09).</td><td>M</td></tr>
+  <tr><td>FR-PRAC-06</td><td>The user shall be able to bookmark and un-bookmark the current question.</td><td>S</td></tr>
+  <tr><td>FR-PRAC-07</td><td>Closing a set early shall ask for confirmation, saying that answers given so far are saved and that questions not reached will come up in later sets.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-08</td><td>After the last question the app shall show the score as right answers out of answered questions (&quot;3 of 8&quot;), with the skipped ones shown separately (&quot;12 skipped, not counted in your score&quot;), or &quot;All skipped&quot; if none was answered.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-09</td><td>Every answer shall count toward today's goal, the streak and the statistics.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-10</td><td>Before answering, <strong>Skip</strong> shall move to the next question without recording an answer. A skipped question counts nowhere and stays unanswered, so later sets bring it again.</td><td>M</td></tr>
+  <tr><td>FR-PRAC-11</td><td>The score screen shall offer <strong>Practice more questions</strong> (a new set), and a retry of the questions not answered right: &quot;Retry the ones I missed&quot;, &quot;Retry the missed and skipped&quot;, or &quot;Try the skipped ones&quot;.</td><td>S</td></tr>
+</tbody></table></div>
+
+<h3>3.4 Mock exam: FR-MOCK</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-MOCK-01</td><td>The start screen shall offer the full exam, the quick exam and each test on its own, with the question count and time in 2.3, and explain the rules.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-02</td><td>The questions shall be shared out by TOS area in proportion to the official item counts, then equally among the area's subjects, with no question twice.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-03</td><td>The questions shall be close to 30% easy, 50% moderate and 20% difficult. <strong>(dev)</strong></td><td>S</td></tr>
+  <tr><td>FR-MOCK-04</td><td>Within these shares, questions shall be chosen in the priority of FR-PRAC-02, and shown grouped by subject.</td><td>S</td></tr>
+  <tr><td>FR-MOCK-05</td><td>The exam shall show a countdown, which changes appearance in the last five minutes.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-06</td><td>The user shall be able to move with Previous and Next, change an answer, flag questions, and jump to any question from <strong>All questions</strong>, which shows the answered and flagged ones.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-07</td><td>No right or wrong mark and no explanation shall be shown before the exam is submitted.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-08</td><td>An answer shall be kept even if <strong>Next</strong> is tapped straight after choosing it.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-09</td><td>When the user leaves the exam or the app goes to the background, the timer shall pause and the exam shall be saved. If the phone closes the app, at most about 20 seconds of time may be given back, and no answer is lost.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-10</td><td>A saved exam shall be offered on the start screen as <strong>Resume exam</strong>, naming the exam, the question reached and the time left. Resuming shall keep the answers, flags and order of the choices.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-11</td><td>Starting a new exam while one is saved shall first ask, because the saved one is discarded.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-12</td><td>Submitting shall ask for confirmation and say how many questions are unanswered; those count as wrong in the score, but stay unanswered for practice.</td><td>M</td></tr>
+  <tr><td>FR-MOCK-13</td><td>When the timer reaches zero the exam shall be submitted automatically.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.5 Results and review: FR-RES</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-RES-01</td><td>After an exam the app shall show the rating by the rules in 2.4, a verdict, the number correct, the time used, and the score per subject.</td><td>M</td></tr>
+  <tr><td>FR-RES-02</td><td>After a full or quick exam, it shall also show each test's rating, its number correct and its share of the average, and mark a test below 50% as failing the exam by itself.</td><td>M</td></tr>
+  <tr><td>FR-RES-03</td><td>After a one-test exam, it shall say that only one test was taken and that the real exam averages all of them.</td><td>S</td></tr>
+  <tr><td>FR-RES-04</td><td><strong>Review my mistakes</strong> shall list each wrong or unanswered question with the user's answer, the correct answer and the explanation.</td><td>M</td></tr>
+  <tr><td>FR-RES-05</td><td><strong>Practice the missed questions</strong> shall start a practice set drawn only from the questions answered wrong or left blank in that exam.</td><td>S</td></tr>
+  <tr><td>FR-RES-06</td><td>The results shall also offer a new mock exam and the way back to Home. With nothing wrong, the two mistake buttons are left out.</td><td>S</td></tr>
+  <tr><td>FR-RES-07</td><td>Every submitted exam shall appear in <strong>Progress → Mock exam history</strong> of its exam, newest first, with its kind, date, rating and whether it passed; tapping it reopens its results.</td><td>M</td></tr>
+  <tr><td>FR-RES-08</td><td>The history shall show the best score, the points gained since the first exam, and how many were passed.</td><td>C</td></tr>
+  <tr><td>FR-RES-09</td><td>The user shall be able to share a score through the phone's share menu; the app itself sends nothing.</td><td>C</td></tr>
+</tbody></table></div>
+
+<h3>3.6 Reviewers (lessons): FR-LES</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-LES-01</td><td>The Reviewers tab shall list the lessons of the current exam's subjects, filterable by subject.</td><td>M</td></tr>
+  <tr><td>FR-LES-02</td><td>A lesson shall show its subject, its position (&quot;Lesson 1 of 8&quot;), and sections such as Key idea, Worked example, Remember and Common mistake.</td><td>M</td></tr>
+  <tr><td>FR-LES-03</td><td><strong>Practice this topic</strong> shall start a practice set from that lesson's topics.</td><td>M</td></tr>
+  <tr><td>FR-LES-04</td><td>The end of a lesson shall link to the next lesson of the same subject; Back from it returns to the lesson list. The last lesson of a subject has no link.</td><td>S</td></tr>
+  <tr><td>FR-LES-05</td><td>The Filipino subject's questions and lessons shall be in Filipino.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.7 Progress: FR-PROG</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-PROG-01</td><td>Progress shall show the day streak, the overall accuracy and &quot;X of Y answered&quot; for the current exam.</td><td>M</td></tr>
+  <tr><td>FR-PROG-02</td><td>Progress shall show the accuracy of each test with its subjects under it (&quot;Not started&quot; when none was answered).</td><td>M</td></tr>
+  <tr><td>FR-PROG-03</td><td>Progress shall suggest a <strong>Focus next</strong> topic: the topic with the lowest accuracy among those answered at least 3 times, never one answered perfectly. Tapping it starts a practice set in that topic.</td><td>S</td></tr>
+  <tr><td>FR-PROG-04</td><td>Progress shall open Mock exam history, Bookmarked questions and Questions I got wrong, each with a count for the current exam.</td><td>M</td></tr>
+  <tr><td>FR-PROG-05</td><td>Both question lists shall show each question with its answer and explanation, and offer <strong>Practice these questions</strong>. A question leaves the &quot;got wrong&quot; list once it is answered right; a bookmark can be removed from its list.</td><td>M</td></tr>
+  <tr><td>FR-PROG-06</td><td>A day counts toward the streak if at least one question was answered; the streak does not break until a whole day passes without answers.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.8 Settings and reminders: FR-SET</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-SET-01</td><td>Settings shall allow changing the exam and the daily goal (10, 20, 30 or 50 questions, or a custom number from 5 to 200; 20 by default). An out-of-range number shall be refused with a message.</td><td>M</td></tr>
+  <tr><td>FR-SET-02</td><td><strong>Appearance</strong> shall offer Same as phone (the default), Light and Dark, applied at once and kept on later launches.</td><td>S</td></tr>
+  <tr><td>FR-SET-03</td><td>The user shall be able to turn on one daily study reminder and choose its time (8:00 PM by default). Without permission for notifications, the switch shall stay off and the app shall say why.</td><td>M</td></tr>
+  <tr><td>FR-SET-04</td><td>When on, a notification shall appear each day at about the chosen time; tapping it opens the app.</td><td>M</td></tr>
+  <tr><td>FR-SET-05</td><td>On phones whose maker restricts background work (for example Xiaomi, Redmi, POCO), Settings shall explain how to let reminders through and offer <strong>Open App settings</strong>.</td><td>S</td></tr>
+  <tr><td>FR-SET-06</td><td>Settings shall offer Send feedback, Rate this app, Share with a friend, Privacy Policy and Terms of Service. Rate this app shall open the app's Google Play page, also on phones with their own app store.</td><td>S</td></tr>
+  <tr><td>FR-SET-07</td><td><strong>Reset my progress</strong> shall ask for confirmation and then erase answers, bookmarks, the streak, the exam history and a saved exam, keeping settings such as the exam and the goal.</td><td>M</td></tr>
+  <tr><td>FR-SET-08</td><td>Settings shall show the version with its build number, for example &quot;Version 1.0.3 (4)&quot;, that progress is stored only on this phone, and that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
+  <tr><td>FR-SET-09</td><td><strong>Send feedback</strong> and <strong>Report a problem with this question</strong> shall open the phone's email app with a draft to the support address holding the app version and build number, the Android version and phone model, and for a report the question ID. Nothing is sent unless the user sends it; with no email app, the app shows the address instead.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.9 Questions and lessons from the website: FR-CONT</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-CONT-01</td><td>The app shall work fully offline with its built-in questions and lessons.</td><td>M</td></tr>
+  <tr><td>FR-CONT-02</td><td>When online, the app shall check the website at launch for a newer question file and lesson file, download them in the background, and use them from the next launch.</td><td>M</td></tr>
+  <tr><td>FR-CONT-03</td><td>A failed, interrupted or damaged download shall leave the current questions and lessons in use, with no error shown.</td><td>M</td></tr>
+  <tr><td>FR-CONT-04</td><td>Progress on existing questions shall be kept after an update.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.10 Banners, consent and promotions: FR-ADS</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-ADS-01</td><td>Tab screens shall show a banner at the bottom, above the tab bar; other screens at the top, with the space reserved so the screen does not jump when the ad loads. The welcome and legal screens shall have none.</td><td>M</td></tr>
+  <tr><td>FR-ADS-02</td><td>Testing builds shall show only Google test ads, labelled &quot;Test Ad&quot;.</td><td>M</td></tr>
+  <tr><td>FR-ADS-03</td><td>Before any ad is requested, the app shall run Google's consent check; users in the EEA, UK and Switzerland see a consent form on first launch, with Consent, Do not consent and Manage options.</td><td>M</td></tr>
+  <tr><td>FR-ADS-04</td><td>Refusing consent shall not block any feature.</td><td>M</td></tr>
+  <tr><td>FR-ADS-05</td><td>Users whose region requires it shall have an <strong>Ad privacy choices</strong> row in Settings that reopens the form; other users shall not see the row.</td><td>M</td></tr>
+  <tr><td>FR-ADS-06</td><td>When no ad can be shown, the slot shall show a banner for one of our other apps, marked &quot;OUR APP&quot;, never for this app itself. Tapping it opens that app's Google Play page.</td><td>S</td></tr>
+  <tr><td>FR-ADS-07</td><td>A banner that has shown an ad shall keep it when a later refresh finds no new one.</td><td>M</td></tr>
+  <tr><td>FR-ADS-08</td><td>A banner slot shall recover by itself: a request with no answer after 30 seconds counts as failed, a failed one is tried again after a minute, and returning to the app 10 or more minutes after the last ad asks for a fresh one. <strong>(dev)</strong></td><td>M</td></tr>
+  <tr><td>FR-ADS-09</td><td>A banner whose screen is covered by another screen shall not ask for an ad of its own accord until it is in front again. <strong>(dev)</strong></td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.11 Full-screen ad: FR-FSA</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-FSA-01</td><td>A full-screen ad shall appear only when the user leaves the results of a mock exam they have just submitted.</td><td>M</td></tr>
+  <tr><td>FR-FSA-02</td><td>It shall never appear during an exam, before the results, on the way to the review or to practice, when an old result is reopened, or when the app is opened or closed.</td><td>M</td></tr>
+  <tr><td>FR-FSA-03</td><td>There shall be at most one per finished exam, and at least 10 minutes between two.</td><td>M</td></tr>
+  <tr><td>FR-FSA-04</td><td>There shall be none in the first two launches after installing.</td><td>M</td></tr>
+  <tr><td>FR-FSA-05</td><td>If none is ready, the user shall continue at once, without waiting. After the ad is closed, the user shall arrive where they were going.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.12 Age check: FR-AGE</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-AGE-01</td><td>At each launch the app shall ask Google Play whether an app store age law applies to the user. Where none does, nothing is shown and the app opens as normal.</td><td>M</td></tr>
+  <tr><td>FR-AGE-02</td><td>Where a law applies and Google Play reports the user as under 18, the app shall show only a screen saying that it is for adults, and request no ads. <strong>(dev)</strong></td><td>M</td></tr>
+  <tr><td>FR-AGE-03</td><td>A user reported as 18 or over, or whose age is not shared, shall get the normal app. <strong>(dev)</strong></td><td>M</td></tr>
+  <tr><td>FR-AGE-04</td><td>If Google Play asks the user to confirm their age, the app shall work as normal and show a note leading to the Play Store, at most once a day. <strong>(dev)</strong></td><td>M</td></tr>
+  <tr><td>FR-AGE-05</td><td>If Google Play has not answered after 4 seconds, or cannot be asked, the app shall go by the last answer (the normal app if there is none). An answer that comes later shall be saved and take effect at once. <strong>(dev)</strong></td><td>M</td></tr>
+  <tr><td>FR-AGE-06</td><td>The answer shall stay on the phone and be used for nothing else. <strong>(dev)</strong></td><td>M</td></tr>
+</tbody></table></div>
+
+<h3>3.13 Rating: FR-RATE</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>FR-RATE-01</td><td>The app may ask for a Play Store rating, using Google's own window, from the 3rd finished practice set on, or straight after passing a mock exam. A set that was only skipped through does not count. Google decides whether the window appears.</td><td>S</td></tr>
+  <tr><td>FR-RATE-02</td><td>The app shall not ask again within 60 days, shall offer no reward for rating, and shall not ask &quot;Do you like the app?&quot; first.</td><td>M</td></tr>
+</tbody></table></div>
+
+<h2>4. Non-functional requirements</h2>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>NFR-01</td><td>No crash or freeze during normal use on Android 7.0 or newer.</td><td>M</td></tr>
+  <tr><td>NFR-02</td><td>All text readable and nothing cut off or hidden behind the navigation buttons, on small phones and on tablets, in light and dark mode.</td><td>M</td></tr>
+  <tr><td>NFR-03</td><td>Opening a practice set or a lesson shall feel immediate. At launch, the app may wait for Google Play's age answer, for at most 4 seconds.</td><td>S</td></tr>
+  <tr><td>NFR-04</td><td>Nothing about the user leaves the phone apart from what the ads SDK sends (see the Privacy Policy).</td><td>M</td></tr>
+  <tr><td>NFR-05</td><td>Every question has exactly one correct answer, and its explanation agrees with it.</td><td>M</td></tr>
+  <tr><td>NFR-06</td><td>The correct answer shall not be given away by being clearly longer than the others or the only one with brackets.</td><td>S</td></tr>
+</tbody></table></div>
+
+<h2>5. Known issues</h2>
+
+<p>These are known in version code 4. No need to report them.</p>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Issue</th></tr></thead>
+<tbody>
+  <tr><td>KI-01</td><td>If the wording of a correct answer is changed by a question update, an exam taken before it lists that question as a mistake even if it was answered right, and an unfinished exam resumed after it marks it wrong. No such update has been published so far.</td></tr>
+</tbody></table></div>
+
+<h2>6. Out of scope for version 1</h2>
+
+<ul>
+  <li>Accounts, sync between devices, and leaderboards.</li>
+  <li>An iPhone version.</li>
+  <li>Majors other than English and Mathematics.</li>
+  <li>A landscape layout (newer tablets may still rotate the app).</li>
+  <li>Paid features or ad removal.</li>
+</ul>
+
+<h2>7. Revision history</h2>
+
+<div class="table"><table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+  <tr><td>1.0</td><td>2026-11-30</td><td>First version for LET Reviewer Today, checked against the code of version code 4.</td></tr>
+</tbody></table></div>
+
+<div class="foot">
+  <a href="tester-guide.html">Tester guide</a>
+  <a href="privacy.html">Privacy Policy</a>
+</div>
+
+</div>
+</body>
+</html>
