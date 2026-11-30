@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einbürgerungstest Heute: Functional Requirements Specification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<h1>Einbürgerungstest Heute: Functional Requirements Specification</h1>
+
+<p><strong>Product:</strong> Einbürgerungstest Heute (Android) · package <code>com.sventlasic.einbuergerungstest</code><br>
+<strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
+<strong>Document version:</strong> 1.0 · 2026-11-30<br>
+<strong>Status:</strong> Baseline for closed testing. Version codes 3 and 4 are not released yet.</p>
+
+<blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/einbuergerungstest-heute/frs.html">https://sventlasic.github.io/einbuergerungstest-heute/frs.html</a> before reporting a finding.</p></blockquote>
+
+<h2>1. Introduction</h2>
+
+<h3>1.1 Purpose</h3>
+
+<p>This document lists what the app is required to do, so that testers can check its behaviour against a written baseline. Every requirement has a unique ID; quote it when reporting a finding (for example &quot;FR-MOCK-08 fails: the clock kept running after I left&quot;).</p>
+
+<h3>1.2 Scope</h3>
+
+<p>Einbürgerungstest Heute is a free Android study app for the German naturalisation test (Einbürgerungstest), also taken as &quot;Leben in Deutschland&quot; at the end of integration courses. It offers all official questions with explanations, timed mock tests, short guides and progress tracking, in German and English. There is no account, no paid tier and no backend: study data stays on the phone, and the app is funded by ads.</p>
+
+<h3>1.3 Intended audience</h3>
+
+<p>Testers, the developer, and anyone checking that the app is complete. Section 3 is the part to test; Sections 2 and 4 give the context needed to judge whether behaviour is correct. Check Section 5 before reporting a finding.</p>
+
+<h3>1.4 Definitions</h3>
+
+<div class="table"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td><strong>Catalogue</strong></td><td>The official BAMF question catalogue (Gesamtfragenkatalog, 07.05.2025): 300 general questions and 10 for each of the 16 federal states</td></tr>
+  <tr><td><strong>Your questions</strong></td><td>The 300 general questions plus the 10 of the chosen state: 310, or 300 while no state is chosen</td></tr>
+  <tr><td><strong>Part</strong></td><td>General questions or State questions</td></tr>
+  <tr><td><strong>Topic</strong></td><td>Politics in a democracy, History and responsibility, or People and society</td></tr>
+  <tr><td><strong>Practice set</strong></td><td>Up to 20 questions, answered one at a time with immediate feedback</td></tr>
+  <tr><td><strong>Mock test</strong></td><td>A timed test with the answers shown only at the end</td></tr>
+  <tr><td><strong>Guide</strong></td><td>A short study text</td></tr>
+  <tr><td><strong>House banner</strong></td><td>A banner for one of our own apps, shown in an ad slot when no ad is available</td></tr>
+  <tr><td><strong>Full-screen ad</strong></td><td>The one ad that may appear after a finished mock test (interstitial)</td></tr>
+  <tr><td><strong>Ad-free test</strong></td><td>One mock test without ads, earned by watching a video ad (version code 4)</td></tr>
+</tbody></table></div>
+
+<h3>1.5 Requirement conventions</h3>
+
+<ul>
+  <li><strong>Shall</strong> marks a requirement. Each is written so that it can be passed or failed by observation, where possible.</li>
+  <li><strong>Priority:</strong> <strong>M</strong> must (blocks launch), <strong>S</strong> should, <strong>C</strong> could.</li>
+  <li>IDs are stable. A withdrawn requirement keeps its ID retired, so a gap in numbering is not a finding.</li>
+  <li>Texts in <strong>bold</strong> are the English interface texts; the German interface shows the German equivalent.</li>
+</ul>
+
+<h2>2. Overall description</h2>
+
+<h3>2.1 Operating environment</h3>
+
+<ul>
+  <li>Android 7.0 or newer, phones and tablets, designed for portrait orientation.</li>
+  <li>Distributed through Google Play. Closed-testing builds show Google <strong>test</strong> ads only.</li>
+  <li>An internet connection is needed only for ads, the consent form, the age check and downloading newer questions and guides; studying works offline.</li>
+</ul>
+
+<h3>2.2 Constraints</h3>
+
+<div class="table"><table>
+<thead><tr><th>#</th><th>Constraint</th></tr></thead>
+<tbody>
+  <tr><td>C-1</td><td>No account or sign-in of any kind.</td></tr>
+  <tr><td>C-2</td><td>Answers, scores, bookmarks and settings are stored only on the phone and never sent anywhere by the app.</td></tr>
+  <tr><td>C-3</td><td>No iOS version.</td></tr>
+  <tr><td>C-4</td><td>The app is unofficial, says so, and never looks official: no federal eagle, no black-red-gold, no government visual identity in its branding. State symbols appear only where a question asks about them.</td></tr>
+  <tr><td>C-5</td><td>Question and answer wording stays exactly as published by the BAMF, always in German, and the source is named.</td></tr>
+  <tr><td>C-6</td><td>A question's ID never changes and is never reused, because progress is stored against it.</td></tr>
+  <tr><td>C-7</td><td>The app is for adults (18 and over).</td></tr>
+</tbody></table></div>
+
+<h3>2.3 Test format</h3>
+
+<div class="table"><table>
+<thead><tr><th></th><th>With a federal state</th><th>Without a state chosen</th></tr></thead>
+<tbody>
+  <tr><td>Questions</td><td>33 (30 general, 3 state)</td><td>30 (general only)</td></tr>
+  <tr><td>Time</td><td>60 minutes</td><td>54:33, shown as 55 minutes</td></tr>
+  <tr><td>Needed for naturalisation</td><td>17</td><td>16</td></tr>
+  <tr><td>Needed for the integration course</td><td>15</td><td>14</td></tr>
+</tbody></table></div>
+
+<h2>3. Functional requirements</h2>
+
+<h3>3.1 First run and navigation: FR-NAV</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-NAV-01</td><td>On first launch the app shall show two steps: a welcome screen, then the choice of federal state.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-02</td><td>The welcome screen shall show the disclaimer &quot;Unofficial study app. Not affiliated with or endorsed by the BAMF or any government body.&quot; with a link to bamf.de, and links to the Terms and the Privacy Policy.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-03</td><td>The welcome screen shall offer German and English. Until the user picks one, the app is German on a phone set to German and English on any other.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-04</td><td>The second step shall list all 16 states. <strong>Start practising</strong> shall be available only once a state is chosen; <strong>Choose later</strong> shall open the app without one.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-05</td><td>Back on the second step shall return to the first. Once completed, the first run shall not appear again on later launches.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-06</td><td>The app shall have four tabs: Home, Guides, Practice, Progress.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-NAV-07</td><td>On Home and on the welcome screen, pressing Back once shall show &quot;Press back again to exit&quot;; a second press within 2 seconds shall close the app.</td><td>S</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.2 Home: FR-HOME</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-HOME-01</td><td>The dark card shall show how many of the user's questions have been practised (&quot;4 of 310 practised&quot;), the state, and the day streak (or &quot;No streak yet&quot;).</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-HOME-02</td><td>The card's bar shall show the questions answered right last time and those to repeat. A legend with both numbers shall appear once at least one question has been practised.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-HOME-03</td><td>The card's button shall start a smart practice set and read <strong>Start: 20 questions today</strong>, <strong>Continue: 4 of 20 today</strong> or <strong>Goal reached: 21 today. Keep going</strong>, with the user's own goal and count.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-HOME-04</td><td>While no state is chosen, Home shall show a card that opens the state choice.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-HOME-05</td><td>Home shall show the mock test with its number of questions and minutes, the last result if there is one, and <strong>Start mock test</strong>, which opens the mock test start screen.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-HOME-06</td><td>Home shall offer <strong>All 310 in order</strong>, naming the next question, and <strong>Repeat mistakes</strong> with its count. Repeat mistakes shall be disabled when there are none.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.3 Practice: FR-PRAC</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-PRAC-01</td><td>The Practice tab shall offer Smart practice, all questions in official order, the state's questions (or the state choice when none is chosen), practice by topic with &quot;X of Y&quot; practised, Bookmarks and Mistakes.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-02</td><td>Except in official order, questions shall be chosen in this priority: never answered, then answered wrong last time, then answered longest ago. The chosen questions are shuffled.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-03</td><td>In official order, a set shall start at the first question never answered and hold up to 20 questions in catalogue order (general, then state). Once all have been answered it starts again at the first.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-04</td><td>The four choices shall be shown in a new random order each time a question is dealt.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-05</td><td>Every question shall show its official number (&quot;Question 125&quot;, or &quot;Bayern, question 3&quot;).</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-PRAC-06</td><td>After the user taps a choice, the app shall mark the user's choice and the correct answer, show <strong>Correct</strong> or <strong>Not quite</strong> with the explanation in the interface language, and not allow changing the answer.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-07</td><td>Under every explanation there shall be <strong>Report a problem with this question</strong>, which opens an email to the support address with the question ID filled in.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-08</td><td>The user shall be able to bookmark and un-bookmark the current question.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-PRAC-09</td><td>Before answering, <strong>Skip</strong> shall move on without recording an answer. A skipped question counts neither as right nor as wrong, nor toward the goal, the streak or the statistics.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-10</td><td>Leaving an unfinished set shall ask for confirmation and say that the answers so far are saved. Sets are not resumed.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-11</td><td>After the last question the app shall show the score out of the answered questions, with skipped questions shown separately, or &quot;All skipped&quot; if none was answered.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-12</td><td>The score screen shall offer more questions, a retry of the missed and skipped ones (only if there are any), and the way back to Home.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-PRAC-13</td><td>Every answer shall be saved at once and count toward today's goal, the streak and the statistics.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PRAC-14</td><td>Questions answered wrong shall stay in the mistakes list until they are answered right.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.4 Picture questions: FR-PIC</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-PIC-01</td><td>Picture questions shall show their picture above the question, in practice, mock tests, review and lists, also offline.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PIC-02</td><td>Questions whose answers are pictures shall show four pictures labelled Bild 1 to Bild 4, with the matching choices as text.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PIC-03</td><td>General questions 70, 181, 216 and 235 shall show no picture; their text is enough to answer them.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-PIC-04</td><td><strong>Sources and picture credits</strong>, opened from Settings, shall name the source of the questions and of every picture, with its licence.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.5 Mock test: FR-MOCK</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-MOCK-01</td><td>The start screen shall explain the rules and both pass marks, and show the number of questions and minutes on the Start button (see 2.3).</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-02</td><td>Without a chosen state the start screen shall say that the test has general questions only and that time and pass marks are cut in proportion.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-03</td><td>The test shall hold 30 general questions and 3 of the chosen state, mixed, chosen in the priority of FR-PRAC-02.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-04</td><td>The test shall show a countdown clock that turns red for the last 5 minutes.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-05</td><td>The user shall be able to change answers, move with Previous and Next, flag questions, and jump to any question from <strong>All questions</strong>, which shows the answered and flagged ones.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-06</td><td>No right answer or explanation shall be shown before the test is finished.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-07</td><td>An answer shall be kept even when Next is tapped right after it.</td><td>M</td><td>2</td></tr>
+  <tr><td>FR-MOCK-08</td><td>While the user has left the test, while the &quot;Leave the test?&quot; message is open, or while the app is in the background, the clock shall be paused and the test saved.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-09</td><td>Closing the app during a test shall keep all answers and flags; at most about 20 seconds of used time may be given back.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-10</td><td>A saved test shall be offered on the start screen as <strong>Resume test</strong>, with the question reached and the time left, and continue with the same questions and the same order of choices.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-11</td><td>Starting a new test while one is saved shall ask first, and then discard the saved one.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-12</td><td><strong>Finish test</strong> shall ask for confirmation and say how many questions are unanswered; they count as wrong, but are not recorded as answered for practice.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-MOCK-13</td><td>When the clock reaches zero the test shall be finished automatically.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.6 Results and history: FR-RES</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-RES-01</td><td>After a mock test the app shall show the score, the time used, whether each pass mark is reached (naturalisation and integration course), and the score per part.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-RES-02</td><td>The headline shall follow the naturalisation mark: <strong>Passed</strong>, <strong>Almost there</strong> (1 or 2 answers short) or <strong>Keep practising</strong>.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-RES-03</td><td>With at least one mistake, <strong>Review my mistakes</strong> shall list each wrong or unanswered question with the user's answer, the correct answer and the explanation.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-RES-04</td><td>The results shall offer practising the missed questions (only if there are any), a new mock test, and the way back to Home. Back shall not return to the finished test.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-RES-05</td><td>Every finished test shall appear in <strong>Progress → Mock test history</strong>, newest first, with its date, its score in percent and whether it was passed for naturalisation, and can be reopened.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-RES-06</td><td>The history shall show the best score, how many tests were passed and, from the second test on, the points gained since the first.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-RES-07</td><td>The user shall be able to share a score through the phone's share menu; nothing is sent by the app itself.</td><td>C</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.7 Guides: FR-GUI</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-GUI-01</td><td>The Guides tab shall list the guides, with the <strong>Start here</strong> guides first, and a filter by part. Guides about state questions appear only once a state is chosen.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-GUI-02</td><td>Every guide shall be available in German and English and follow the interface language.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-GUI-03</td><td>A guide shall show its sections (Key idea, Worked example, Remember, Common mistake) and, except for Start here guides, its position (&quot;Guide 1 of 11&quot;).</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-GUI-04</td><td>A guide with matching questions shall offer <strong>Practise this topic</strong>, which starts a practice set from them.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-GUI-05</td><td>The end of a guide shall link to the next one of its group. Opening it replaces the current guide, so Back returns to the list. The last guide shows no link.</td><td>S</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.8 Progress: FR-PROG</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-PROG-01</td><td>Progress shall show the day streak, the accuracy (&quot;--&quot; before the first answer) and how many of the user's questions have been answered.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PROG-02</td><td>Progress shall show the accuracy per part (&quot;Not started&quot; when nothing is answered).</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PROG-03</td><td>Progress shall suggest a <strong>Focus next</strong> topic: the one with the lowest accuracy among topics with at least 3 answers, never one answered perfectly.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-PROG-04</td><td>Progress shall open Mock test history, Bookmarked questions and Questions I got wrong, each with a count.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PROG-05</td><td>Both question lists shall show each question with its answer and explanation, and offer <strong>Practise these questions</strong>. Bookmarks can be removed in the list.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-PROG-06</td><td>A day shall count toward the streak if at least one question was answered that day. The streak breaks only once a whole day has passed without an answer.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.9 Settings and reminders: FR-SET</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-SET-01</td><td>Settings shall allow changing the federal state. The answers to the general questions and to the former state's questions are kept; the counts follow the new state.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-02</td><td>Settings shall allow switching between German and English at once. Questions and answers stay in German.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-03</td><td>The daily goal shall be 10, 20, 30 or 50 questions, or a custom number from 5 to 200 (20 by default). An out-of-range number shall be refused with a message.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-04</td><td>The user shall be able to turn on one daily study reminder and choose its time (8:00 PM by default). If notifications are not allowed, the switch shall stay off and the app shall say why.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-05</td><td>When on, a notification shall appear each day around the chosen time; tapping it opens the app.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-06</td><td>On phones whose maker restricts background work (for example Xiaomi, Redmi, POCO), Settings shall explain how to let reminders through and offer <strong>Open App settings</strong>.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-SET-07</td><td>Settings shall show the disclaimer, the source of the questions, a link to bamf.de, the Terms and the Privacy Policy, in the interface language.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-08</td><td><strong>Send feedback</strong> shall open an email draft to the support address with the app's name in the subject and the app version, Android version and phone model at the top. Nothing is sent unless the user sends it; with no email app, the address is shown instead.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-09</td><td>Settings shall offer Rate this app (opens the Google Play page) and Share with a friend.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-SET-10</td><td><strong>Reset my progress</strong> shall ask for confirmation and then erase answers, bookmarks, the streak, the mock test history and any test in progress, keeping settings such as the state and the language.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-SET-11</td><td>Settings shall show the app version and state that progress is stored only on this phone.</td><td>C</td><td>1</td></tr>
+  <tr><td>FR-SET-12</td><td>The version in Settings and in feedback emails shall include the version code, for example &quot;1.0.0 (3)&quot;.</td><td>S</td><td>3</td></tr>
+</tbody></table></div>
+
+<h3>3.10 Questions and guides from the website: FR-CONT</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-CONT-01</td><td>The app shall work fully offline with its built-in questions, pictures and guides.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-CONT-02</td><td>When online, the app shall check the website at launch for a newer question file and guide file, download them in the background, and use them from the next launch.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-CONT-03</td><td>A file that is unreadable, not newer, of another version than announced, or with less than half the current content shall be refused. The current content stays in use, with no error shown.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-CONT-04</td><td>Progress on existing questions shall be kept after an update.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>3.11 Ads, consent and promotions: FR-ADS</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-ADS-01</td><td>Tab screens shall show a banner at the bottom, above the tab bar; other screens at the top, with the space reserved so the screen does not jump. The first run and the legal pages have none.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-02</td><td>Closed-testing builds shall show only Google test ads.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-03</td><td>Before any ad is requested, the app shall run Google's consent check. Users in the EEA, the UK and Switzerland see a consent form on first launch.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-04</td><td>Refusing consent shall not block any study feature.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-05</td><td>Users for whom Google requires it shall have an <strong>Ad privacy choices</strong> row in Settings that reopens the form.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-06</td><td>When no ad can be shown, the slot shall show a house banner marked &quot;OUR APP&quot;, never for this app itself; with no icon available it shows the first letter of the name. Tapping it opens Google Play.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-ADS-07</td><td>A banner request with no answer after 30 seconds shall count as failed and be retried. Returning to the app 10 or more minutes after the last ad loaded shall ask for a fresh one.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-08</td><td>A banner whose screen is covered by another screen shall not retry or reload until its screen is in front again.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-09</td><td>When a refresh finds no ad, the ad already on screen shall stay.</td><td>M</td><td>2</td></tr>
+  <tr><td>FR-ADS-10</td><td>A full-screen ad may appear only when leaving the results of a mock test just finished: never before the score, on the way to the mistakes or the missed questions, during a test, or from the history.</td><td>M</td><td>2</td></tr>
+  <tr><td>FR-ADS-11</td><td>There shall be no full-screen ad in the first two launches after installing, at most one per mock test, and at least 10 minutes between two.</td><td>M</td><td>2</td></tr>
+  <tr><td>FR-ADS-12</td><td>If no full-screen ad is ready, the user shall go on at once without waiting. After closing one, the user shall land on the screen they chose.</td><td>M</td><td>2</td></tr>
+</tbody></table></div>
+
+<h3>3.12 Ad-free mock test: FR-REW (planned for version code 4)</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-REW-01</td><td>The mock test start screen shall offer <strong>Watch a short ad for one ad-free test</strong> only while a video ad is ready, and play it only after the user taps the button.</td><td>M</td><td>4</td></tr>
+  <tr><td>FR-REW-02</td><td>When the ad's reward is earned, a new test shall start with no banner during it and no full-screen ad after it. If the ad is closed before that, nothing is given and the start screen stays.</td><td>M</td><td>4</td></tr>
+  <tr><td>FR-REW-03</td><td>The reward shall last for that one test, also after the app is closed and the test resumed. The resume card shall say <strong>Ad-free test</strong>.</td><td>M</td><td>4</td></tr>
+  <tr><td>FR-REW-04</td><td>Starting a new test while an ad-free one is saved shall warn that the new test will have ads again.</td><td>M</td><td>4</td></tr>
+  <tr><td>FR-REW-05</td><td>Not watching the ad shall not limit the app in any way.</td><td>M</td><td>4</td></tr>
+</tbody></table></div>
+
+<h3>3.13 Age check: FR-AGE (planned for version code 3)</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-AGE-01</td><td>At each launch the app shall ask Google Play whether an age law applies to the user. Where none applies, nothing more is asked and nothing is shown.</td><td>M</td><td>3</td></tr>
+  <tr><td>FR-AGE-02</td><td>If Google Play reports that the user is under 18, the app shall show only an adults-only screen with <strong>Close app</strong>, and request no ads.</td><td>M</td><td>3</td></tr>
+  <tr><td>FR-AGE-03</td><td>If Google Play asks the user to verify their age, the app shall work as normal and show a note pointing to the Play Store, at most once a day.</td><td>M</td><td>3</td></tr>
+  <tr><td>FR-AGE-04</td><td>If Google Play fails or does not answer within 4 seconds, the last known result shall apply, or normal use if there is none.</td><td>M</td><td>3</td></tr>
+  <tr><td>FR-AGE-05</td><td>The result shall stay on the phone and be used for nothing else. No ad shall be requested before it is known.</td><td>M</td><td>3</td></tr>
+</tbody></table></div>
+
+<h3>3.14 Rating: FR-RATE</h3>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
+<tbody>
+  <tr><td>FR-RATE-01</td><td>The app shall ask for a Play Store rating, using Google's own rating window, from the 3rd finished practice set on or straight after a mock test passed for naturalisation. Google decides whether the window really appears, so its absence is not a finding.</td><td>S</td><td>1</td></tr>
+  <tr><td>FR-RATE-02</td><td>The app shall not ask again within 60 days, shall offer no reward for rating, and shall not ask &quot;Do you like the app?&quot; first. A set that was only skipped through does not count.</td><td>M</td><td>1</td></tr>
+</tbody></table></div>
+
+<h2>4. Non-functional requirements</h2>
+
+<div class="table"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+<tbody>
+  <tr><td>NFR-01</td><td>No crash or freeze during normal use on Android 7.0 or newer.</td><td>M</td></tr>
+  <tr><td>NFR-02</td><td>All text readable and nothing cut off, in German and English, on small phones and on tablets.</td><td>M</td></tr>
+  <tr><td>NFR-03</td><td>Practice sets, mock tests and guides shall open without waiting on the network.</td><td>S</td></tr>
+  <tr><td>NFR-04</td><td>Nothing about the user leaves the phone apart from what the ads SDK and Google Play services send (see the Privacy Policy) and what the user chooses to share or email.</td><td>M</td></tr>
+  <tr><td>NFR-05</td><td>Every question has exactly one correct answer, and its explanation agrees with it in both languages.</td><td>M</td></tr>
+  <tr><td>NFR-06</td><td>Buttons, pictures and choices shall have a spoken label for screen readers.</td><td>S</td></tr>
+</tbody></table></div>
+
+<h2>5. Known issues</h2>
+
+<p>Already known, so please do not report these again.</p>
+
+<div class="table"><table>
+<thead><tr><th>Requirement</th><th>Issue</th><th>Affects</th></tr></thead>
+<tbody>
+  <tr><td>FR-SET-08</td><td>The subject of a feedback email names &quot;Reviewer Today (EPSO)&quot;, another app of ours.</td><td>1, 2 and the current code</td></tr>
+  <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still includes bookmarks of the former state; the list itself and the count in Progress do not.</td><td>1, 2 and the current code</td></tr>
+  <tr><td>FR-CONT-02</td><td>Guide updates cannot be downloaded yet, because the guide files are not on the website. The built-in guides work.</td><td>All versions until the files are published</td></tr>
+</tbody></table></div>
+
+<h2>6. Out of scope for version 1</h2>
+
+<ul>
+  <li>Translations of the questions (interface and explanations are in German and English).</li>
+  <li>Accounts, sync between phones, and leaderboards.</li>
+  <li>An iPhone version.</li>
+  <li>A landscape layout.</li>
+  <li>Paid features or paid ad removal.</li>
+</ul>
+
+<h2>7. Revision history</h2>
+
+<div class="table"><table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+  <tr><td>1.0</td><td>2026-11-30</td><td>First version, for closed testing. Written from the code of version code 3 (main) and version code 4 (branch rewarded-ad-free).</td></tr>
+</tbody></table></div>
+
+<div class="foot">
+  <a href="index.html">Einbürgerungstest Heute</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</div>
+
+</div>
+</body>
+</html>
