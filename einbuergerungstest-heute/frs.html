@@ -13,8 +13,8 @@
 
 <p><strong>Product:</strong> Einbürgerungstest Heute (Android) · package <code>com.sventlasic.einbuergerungstest</code><br>
 <strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
-<strong>Document version:</strong> 1.0 · 2026-11-30<br>
-<strong>Status:</strong> Baseline for closed testing. Version codes 3 and 4 are not released yet.</p>
+<strong>Document version:</strong> 1.2 · 2026-12-01<br>
+<strong>Status:</strong> Baseline for closed testing. Requirements marked Later are not in any release.</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/einbuergerungstest-heute/frs.html">https://sventlasic.github.io/einbuergerungstest-heute/frs.html</a> before reporting a finding.</p></blockquote>
 
@@ -46,7 +46,7 @@
   <tr><td><strong>Guide</strong></td><td>A short study text</td></tr>
   <tr><td><strong>House banner</strong></td><td>A banner for one of our own apps, shown in an ad slot when no ad is available</td></tr>
   <tr><td><strong>Full-screen ad</strong></td><td>The one ad that may appear after a finished mock test (interstitial)</td></tr>
-  <tr><td><strong>Ad-free test</strong></td><td>One mock test without ads, earned by watching a video ad (version code 4)</td></tr>
+  <tr><td><strong>Ad-free test</strong></td><td>One mock test without ads, earned by watching a video ad (not in any release yet)</td></tr>
 </tbody></table></div>
 
 <h3>1.5 Requirement conventions</h3>
@@ -262,19 +262,19 @@
   <tr><td>FR-ADS-12</td><td>If no full-screen ad is ready, the user shall go on at once without waiting. After closing one, the user shall land on the screen they chose.</td><td>M</td><td>2</td></tr>
 </tbody></table></div>
 
-<h3>3.12 Ad-free mock test: FR-REW (planned for version code 4)</h3>
+<h3>3.12 Ad-free mock test: FR-REW (not in any release; decided after production)</h3>
 
 <div class="table"><table>
 <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
 <tbody>
-  <tr><td>FR-REW-01</td><td>The mock test start screen shall offer <strong>Watch a short ad for one ad-free test</strong> only while a video ad is ready, and play it only after the user taps the button.</td><td>M</td><td>4</td></tr>
-  <tr><td>FR-REW-02</td><td>When the ad's reward is earned, a new test shall start with no banner during it and no full-screen ad after it. If the ad is closed before that, nothing is given and the start screen stays.</td><td>M</td><td>4</td></tr>
-  <tr><td>FR-REW-03</td><td>The reward shall last for that one test, also after the app is closed and the test resumed. The resume card shall say <strong>Ad-free test</strong>.</td><td>M</td><td>4</td></tr>
-  <tr><td>FR-REW-04</td><td>Starting a new test while an ad-free one is saved shall warn that the new test will have ads again.</td><td>M</td><td>4</td></tr>
-  <tr><td>FR-REW-05</td><td>Not watching the ad shall not limit the app in any way.</td><td>M</td><td>4</td></tr>
+  <tr><td>FR-REW-01</td><td>The mock test start screen shall offer <strong>Watch a short ad for one ad-free test</strong> only while a video ad is ready, and play it only after the user taps the button.</td><td>M</td><td>Later</td></tr>
+  <tr><td>FR-REW-02</td><td>When the ad's reward is earned, a new test shall start with no banner during it and no full-screen ad after it. If the ad is closed before that, nothing is given and the start screen stays.</td><td>M</td><td>Later</td></tr>
+  <tr><td>FR-REW-03</td><td>The reward shall last for that one test, also after the app is closed and the test resumed. The resume card shall say <strong>Ad-free test</strong>.</td><td>M</td><td>Later</td></tr>
+  <tr><td>FR-REW-04</td><td>Starting a new test while an ad-free one is saved shall warn that the new test will have ads again.</td><td>M</td><td>Later</td></tr>
+  <tr><td>FR-REW-05</td><td>Not watching the ad shall not limit the app in any way.</td><td>M</td><td>Later</td></tr>
 </tbody></table></div>
 
-<h3>3.13 Age check: FR-AGE (planned for version code 3)</h3>
+<h3>3.13 Age check: FR-AGE</h3>
 
 <div class="table"><table>
 <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
@@ -282,7 +282,7 @@
   <tr><td>FR-AGE-01</td><td>At each launch the app shall ask Google Play whether an age law applies to the user. Where none applies, nothing more is asked and nothing is shown.</td><td>M</td><td>3</td></tr>
   <tr><td>FR-AGE-02</td><td>If Google Play reports that the user is under 18, the app shall show only an adults-only screen with <strong>Close app</strong>, and request no ads.</td><td>M</td><td>3</td></tr>
   <tr><td>FR-AGE-03</td><td>If Google Play asks the user to verify their age, the app shall work as normal and show a note pointing to the Play Store, at most once a day.</td><td>M</td><td>3</td></tr>
-  <tr><td>FR-AGE-04</td><td>If Google Play fails or does not answer within 4 seconds, the last known result shall apply, or normal use if there is none.</td><td>M</td><td>3</td></tr>
+  <tr><td>FR-AGE-04</td><td>If Google Play fails, gives no usable answer or does not answer within 4 seconds, the last known result shall apply, or normal use if there is none. An answer that comes later shall apply as soon as it arrives.</td><td>M</td><td>3</td></tr>
   <tr><td>FR-AGE-05</td><td>The result shall stay on the phone and be used for nothing else. No ad shall be requested before it is known.</td><td>M</td><td>3</td></tr>
 </tbody></table></div>
 
@@ -315,8 +315,8 @@
 <div class="table"><table>
 <thead><tr><th>Requirement</th><th>Issue</th><th>Affects</th></tr></thead>
 <tbody>
-  <tr><td>FR-SET-08</td><td>The subject of a feedback email names &quot;Reviewer Today (EPSO)&quot;, another app of ours.</td><td>1, 2 and the current code</td></tr>
-  <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still includes bookmarks of the former state; the list itself and the count in Progress do not.</td><td>1, 2 and the current code</td></tr>
+  <tr><td>FR-SET-08</td><td>The subject of a feedback email names &quot;Reviewer Today (EPSO)&quot;, another app of ours. Fixed in version code 3.</td><td>1 and 2</td></tr>
+  <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still includes bookmarks of the former state; the list itself and the count in Progress do not.</td><td>1 to 3</td></tr>
   <tr><td>FR-CONT-02</td><td>Guide updates cannot be downloaded yet, because the guide files are not on the website. The built-in guides work.</td><td>All versions until the files are published</td></tr>
 </tbody></table></div>
 
@@ -336,6 +336,8 @@
 <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
 <tbody>
   <tr><td>1.0</td><td>2026-11-30</td><td>First version, for closed testing. Written from the code of version code 3 (main) and version code 4 (branch rewarded-ad-free).</td></tr>
+  <tr><td>1.1</td><td>2026-12-01</td><td>Version code 3: FR-AGE-04 late and unclear answers; feedback subject fixed. The ad-free test (FR-REW) moves to version code 5.</td></tr>
+  <tr><td>1.2</td><td>2026-12-01</td><td>The ad-free test (FR-REW) is not planned for a version any more; it is decided after production.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
