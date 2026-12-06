@@ -13,7 +13,7 @@
 
 <p><strong>Product:</strong> Einbürgerungstest Heute (Android) · package <code>com.sventlasic.einbuergerungstest</code><br>
 <strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
-<strong>Document version:</strong> 1.2 · 2026-12-01<br>
+<strong>Document version:</strong> 1.3 · 2026-12-07<br>
 <strong>Status:</strong> Baseline for closed testing. Requirements marked Later are not in any release.</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/einbuergerungstest-heute/frs.html">https://sventlasic.github.io/einbuergerungstest-heute/frs.html</a> before reporting a finding.</p></blockquote>
@@ -38,7 +38,7 @@
 <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
 <tbody>
   <tr><td><strong>Catalogue</strong></td><td>The official BAMF question catalogue (Gesamtfragenkatalog, 07.05.2025): 300 general questions and 10 for each of the 16 federal states</td></tr>
-  <tr><td><strong>Your questions</strong></td><td>The 300 general questions plus the 10 of the chosen state: 310, or 300 while no state is chosen</td></tr>
+  <tr><td><strong>Your questions</strong></td><td>The 300 general questions plus the 10 of the chosen state: 310, or 300 while no state is chosen. The test picks 3 of the state's 10</td></tr>
   <tr><td><strong>Part</strong></td><td>General questions or State questions</td></tr>
   <tr><td><strong>Topic</strong></td><td>Politics in a democracy, History and responsibility, or People and society</td></tr>
   <tr><td><strong>Practice set</strong></td><td>Up to 20 questions, answered one at a time with immediate feedback</td></tr>
@@ -316,8 +316,10 @@
 <thead><tr><th>Requirement</th><th>Issue</th><th>Affects</th></tr></thead>
 <tbody>
   <tr><td>FR-SET-08</td><td>The subject of a feedback email names &quot;Reviewer Today (EPSO)&quot;, another app of ours. Fixed in version code 3.</td><td>1 and 2</td></tr>
-  <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still includes bookmarks of the former state; the list itself and the count in Progress do not.</td><td>1 to 3</td></tr>
-  <tr><td>FR-CONT-02</td><td>Guide updates cannot be downloaded yet, because the guide files are not on the website. The built-in guides work.</td><td>All versions until the files are published</td></tr>
+  <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still included bookmarks of the former state. Fixed in version code 4.</td><td>1 to 3</td></tr>
+  <tr><td>FR-HOME-01</td><td>With a long state name, the streak text ran off the dark card on Home. Fixed in version code 4.</td><td>1 to 3</td></tr>
+  <tr><td>FR-NAV-04</td><td>The state choice text says the test has 3 state questions and that 10 are added, without saying the 3 come from the 10. Both numbers are right; the text will be reworded.</td><td>1 to 4</td></tr>
+  <tr><td>FR-CONT-02</td><td>Guide updates could not be downloaded before 2026-12-02, because the guide files were not on the website yet. Published since then.</td><td>1 to 3</td></tr>
 </tbody></table></div>
 
 <h2>6. Out of scope for version 1</h2>
@@ -338,6 +340,7 @@
   <tr><td>1.0</td><td>2026-11-30</td><td>First version, for closed testing. Written from the code of version code 3 (main) and version code 4 (branch rewarded-ad-free).</td></tr>
   <tr><td>1.1</td><td>2026-12-01</td><td>Version code 3: FR-AGE-04 late and unclear answers; feedback subject fixed. The ad-free test (FR-REW) moves to version code 5.</td></tr>
   <tr><td>1.2</td><td>2026-12-01</td><td>The ad-free test (FR-REW) is not planned for a version any more; it is decided after production.</td></tr>
+  <tr><td>1.3</td><td>2026-12-07</td><td>Version code 4 (1.0.1): streak text and bookmark count fixed; known issue: the 3 vs. 10 wording of the state choice; definition of Your questions says the test picks 3 of the 10.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
