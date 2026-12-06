@@ -12,11 +12,11 @@
 <h1>LET Reviewer Today: Functional Requirements Specification</h1>
 
 <p><strong>Product:</strong> LET Reviewer Today (Android)<br>
-<strong>Applies to:</strong> 1.0.3, version code 4 · package <code>com.letreviewertoday.app</code><br>
-<strong>Document version:</strong> 1.0 · 2026-11-30<br>
+<strong>Applies to:</strong> 1.0.5, version code 6 · package <code>com.letreviewertoday.app</code><br>
+<strong>Document version:</strong> 1.1 · 2026-12-07<br>
 <strong>Status:</strong> Baseline for closed testing</p>
 
-<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.3 (4) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
+<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.5 (6) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
 
 <h2>1. Introduction</h2>
 
@@ -83,7 +83,7 @@
 
 <h3>2.3 Exam formats</h3>
 
-<p>Question counts follow the official table of specifications. Times follow the PRC program of the September 20, 2026 examination; the full exam adds the tests together, without the breaks.</p>
+<p>Question counts follow the official table of specifications (2022, as amended in 2025). Times follow the PRC program of the September 20, 2026 examination; the full exam adds the tests together, without the breaks.</p>
 
 <div class="table"><table>
 <thead><tr><th>Mock exam</th><th>Elementary</th><th>Secondary English</th><th>Secondary Mathematics</th></tr></thead>
@@ -225,7 +225,7 @@
   <tr><td>FR-SET-05</td><td>On phones whose maker restricts background work (for example Xiaomi, Redmi, POCO), Settings shall explain how to let reminders through and offer <strong>Open App settings</strong>.</td><td>S</td></tr>
   <tr><td>FR-SET-06</td><td>Settings shall offer Send feedback, Rate this app, Share with a friend, Privacy Policy and Terms of Service. Rate this app shall open the app's Google Play page, also on phones with their own app store.</td><td>S</td></tr>
   <tr><td>FR-SET-07</td><td><strong>Reset my progress</strong> shall ask for confirmation and then erase answers, bookmarks, the streak, the exam history and a saved exam, keeping settings such as the exam and the goal.</td><td>M</td></tr>
-  <tr><td>FR-SET-08</td><td>Settings shall show the version with its build number, for example &quot;Version 1.0.3 (4)&quot;, that progress is stored only on this phone, and that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
+  <tr><td>FR-SET-08</td><td>Settings shall show the version with its build number, for example &quot;Version 1.0.5 (6)&quot;, that progress is stored only on this phone, and that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
   <tr><td>FR-SET-09</td><td><strong>Send feedback</strong> and <strong>Report a problem with this question</strong> shall open the phone's email app with a draft to the support address holding the app version and build number, the Android version and phone model, and for a report the question ID. Nothing is sent unless the user sends it; with no email app, the app shows the address instead.</td><td>M</td></tr>
 </tbody></table></div>
 
@@ -238,6 +238,7 @@
   <tr><td>FR-CONT-02</td><td>When online, the app shall check the website at launch for a newer question file and lesson file, download them in the background, and use them from the next launch.</td><td>M</td></tr>
   <tr><td>FR-CONT-03</td><td>A failed, interrupted or damaged download shall leave the current questions and lessons in use, with no error shown.</td><td>M</td></tr>
   <tr><td>FR-CONT-04</td><td>Progress on existing questions shall be kept after an update.</td><td>M</td></tr>
+  <tr><td>FR-CONT-05</td><td>An update that rewords a question's answers shall not change the score or the mistakes of an exam taken before it, nor of an unfinished exam resumed after it.</td><td>M</td></tr>
 </tbody></table></div>
 
 <h3>3.10 Banners, consent and promotions: FR-ADS</h3>
@@ -305,13 +306,7 @@
 
 <h2>5. Known issues</h2>
 
-<p>These are known in version code 4. No need to report them.</p>
-
-<div class="table"><table>
-<thead><tr><th>ID</th><th>Issue</th></tr></thead>
-<tbody>
-  <tr><td>KI-01</td><td>If the wording of a correct answer is changed by a question update, an exam taken before it lists that question as a mistake even if it was answered right, and an unfinished exam resumed after it marks it wrong. No such update has been published so far.</td></tr>
-</tbody></table></div>
+<p>None known in version code 6. KI-01 (a reworded correct answer could turn a right exam answer into a mistake) is fixed in version code 6; see FR-CONT-05.</p>
 
 <h2>6. Out of scope for version 1</h2>
 
@@ -329,6 +324,7 @@
 <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
 <tbody>
   <tr><td>1.0</td><td>2026-11-30</td><td>First version for LET Reviewer Today, checked against the code of version code 4.</td></tr>
+  <tr><td>1.1</td><td>2026-12-07</td><td>Version code 6: KI-01 fixed and FR-CONT-05 added; mock exams follow the 2025 amendment of the table of specifications.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
