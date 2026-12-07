@@ -13,8 +13,8 @@
 
 <p><strong>Product:</strong> Aus Citizenship Test Today (Android) · package <code>com.sventlasic.auscitizenshiptest</code><br>
 <strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
-<strong>Document version:</strong> 1.0 · 2026-12-05<br>
-<strong>Status:</strong> Baseline for closed testing (version code 3).</p>
+<strong>Document version:</strong> 1.1 · 2026-12-07<br>
+<strong>Status:</strong> Baseline for closed testing (version code 4).</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/aus-citizenship-test-today/frs.html">https://sventlasic.github.io/aus-citizenship-test-today/frs.html</a> before reporting a finding.</p></blockquote>
 
@@ -186,6 +186,7 @@
   <tr><td>FR-RES-01</td><td>After a mock test the app shall show the score, the time used, both pass rules (<strong>At least 15 of 20 right</strong>, <strong>All 5 values questions right</strong>), each with &quot;You got N of M&quot; and <strong>Passed</strong> or <strong>Not yet</strong>, and the score per part.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-RES-02</td><td>The test shall count as <strong>Passed</strong> only if both rules are met. If the score is high enough but a values question was missed, the app shall say so and that this is a fail in the real test.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-RES-03</td><td>With at least one mistake, <strong>Review mistakes</strong> shall list each wrong or unanswered question with the user's answer, the correct answer and the explanation.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-RES-08</td><td>A question update that rewords a correct answer shall not change the score or the mistakes of a mock test already finished or in progress.</td><td>M</td><td>4</td></tr>
   <tr><td>FR-RES-04</td><td>The results shall offer practising the missed questions (only if there are any), <strong>Take a new mock test</strong>, and <strong>Done</strong>. Back shall not return to the finished test.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-RES-05</td><td>Every finished test shall appear in <strong>Progress → Mock test history</strong>, newest first, with its date, score, values result (&quot;values 5/5&quot;) and <strong>Passed</strong> or <strong>Not yet</strong>, and can be reopened.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-RES-06</td><td>The history shall show the best score, how many tests were passed and, from the second test on, the points gained since the first.</td><td>S</td><td>1</td></tr>
@@ -303,8 +304,7 @@
 <div class="table"><table>
 <thead><tr><th>Requirement</th><th>Issue</th><th>Affects</th></tr></thead>
 <tbody>
-  <tr><td>NFR-05</td><td>The Tagalog translations were checked by a second AI but are still being read by a native speaker during closed testing. Please do report any Tagalog that sounds wrong, with <strong>Report a problem</strong>.</td><td>1 to 3</td></tr>
-  <tr><td>FR-RES-03</td><td>If a later question update rewords the correct answer of a question, an earlier mock test that got that question right would list it as a mistake. No such update has been published; the fix is ready for the production build.</td><td>1 to 3</td></tr>
+  <tr><td>NFR-05</td><td>The Tagalog translations were checked by a second AI but are still being read by a native speaker during closed testing. Please do report any Tagalog that sounds wrong, with <strong>Report a problem</strong>.</td><td>1 to 4</td></tr>
 </tbody></table></div>
 
 <h2>6. Out of scope for version 1</h2>
@@ -324,6 +324,7 @@
 <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
 <tbody>
   <tr><td>1.0</td><td>2026-12-05</td><td>First version, for closed testing. Written from the code of version code 3 (1.0.2), checked against the interface texts and the rules in the code.</td></tr>
+  <tr><td>1.1</td><td>2026-12-07</td><td>Version code 4 (1.0.3): FR-RES-08, reworded correct answers keep mock test scores; the known issue about it is removed.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
