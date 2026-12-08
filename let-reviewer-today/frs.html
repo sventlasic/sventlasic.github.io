@@ -12,11 +12,11 @@
 <h1>LET Reviewer Today: Functional Requirements Specification</h1>
 
 <p><strong>Product:</strong> LET Reviewer Today (Android)<br>
-<strong>Applies to:</strong> 1.0.5, version code 6 · package <code>com.letreviewertoday.app</code><br>
-<strong>Document version:</strong> 1.1 · 2026-12-07<br>
+<strong>Applies to:</strong> 1.0.7, version code 8 · package <code>com.letreviewertoday.app</code><br>
+<strong>Document version:</strong> 1.2 · 2026-12-08<br>
 <strong>Status:</strong> Baseline for closed testing</p>
 
-<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.5 (6) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
+<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.7 (8) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
 
 <h2>1. Introduction</h2>
 
@@ -219,13 +219,13 @@
 <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
 <tbody>
   <tr><td>FR-SET-01</td><td>Settings shall allow changing the exam and the daily goal (10, 20, 30 or 50 questions, or a custom number from 5 to 200; 20 by default). An out-of-range number shall be refused with a message.</td><td>M</td></tr>
-  <tr><td>FR-SET-02</td><td><strong>Appearance</strong> shall offer Same as phone (the default), Light and Dark, applied at once and kept on later launches.</td><td>S</td></tr>
+  <tr><td>FR-SET-02</td><td><strong>Appearance</strong> shall offer Light (the default), Dark and Same as phone, applied at once and kept on later launches. A choice saved before version 8 is kept. The Android status bar and navigation bar shall follow the chosen appearance.</td><td>S</td></tr>
   <tr><td>FR-SET-03</td><td>The user shall be able to turn on one daily study reminder and choose its time (8:00 PM by default). Without permission for notifications, the switch shall stay off and the app shall say why.</td><td>M</td></tr>
   <tr><td>FR-SET-04</td><td>When on, a notification shall appear each day at about the chosen time; tapping it opens the app.</td><td>M</td></tr>
   <tr><td>FR-SET-05</td><td>On phones whose maker restricts background work (for example Xiaomi, Redmi, POCO), Settings shall explain how to let reminders through and offer <strong>Open App settings</strong>.</td><td>S</td></tr>
   <tr><td>FR-SET-06</td><td>Settings shall offer Send feedback, Rate this app, Share with a friend, Privacy Policy and Terms of Service. Rate this app shall open the app's Google Play page, also on phones with their own app store.</td><td>S</td></tr>
   <tr><td>FR-SET-07</td><td><strong>Reset my progress</strong> shall ask for confirmation and then erase answers, bookmarks, the streak, the exam history and a saved exam, keeping settings such as the exam and the goal.</td><td>M</td></tr>
-  <tr><td>FR-SET-08</td><td>Settings shall show the version with its build number, for example &quot;Version 1.0.5 (6)&quot;, that progress is stored only on this phone, and that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
+  <tr><td>FR-SET-08</td><td>Settings shall show the version with its build number, for example &quot;Version 1.0.7 (8)&quot;, that progress is stored only on this phone, and that the app is not affiliated with the PRC or the Board for Professional Teachers.</td><td>M</td></tr>
   <tr><td>FR-SET-09</td><td><strong>Send feedback</strong> and <strong>Report a problem with this question</strong> shall open the phone's email app with a draft to the support address holding the app version and build number, the Android version and phone model, and for a report the question ID. Nothing is sent unless the user sends it; with no email app, the app shows the address instead.</td><td>M</td></tr>
 </tbody></table></div>
 
@@ -325,6 +325,7 @@
 <tbody>
   <tr><td>1.0</td><td>2026-11-30</td><td>First version for LET Reviewer Today, checked against the code of version code 4.</td></tr>
   <tr><td>1.1</td><td>2026-12-07</td><td>Version code 6: KI-01 fixed and FR-CONT-05 added; mock exams follow the 2025 amendment of the table of specifications.</td></tr>
+  <tr><td>1.2</td><td>2026-12-08</td><td>Version code 8: Light is the default appearance (FR-SET-02), and the navigation bar follows the appearance. Version code 7 (no FRS change): the top banner on pushed screens uses the adaptive size.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
