@@ -13,7 +13,7 @@
 
 <p><strong>Product:</strong> Einbürgerungstest Heute (Android) · package <code>com.sventlasic.einbuergerungstest</code><br>
 <strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
-<strong>Document version:</strong> 1.3 · 2026-12-07<br>
+<strong>Document version:</strong> 1.4 · 2026-12-08<br>
 <strong>Status:</strong> Baseline for closed testing. Requirements marked Later are not in any release.</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/einbuergerungstest-heute/frs.html">https://sventlasic.github.io/einbuergerungstest-heute/frs.html</a> before reporting a finding.</p></blockquote>
@@ -248,7 +248,7 @@
 <div class="table"><table>
 <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Since</th></tr></thead>
 <tbody>
-  <tr><td>FR-ADS-01</td><td>Tab screens shall show a banner at the bottom, above the tab bar; other screens at the top, with the space reserved so the screen does not jump. The first run and the legal pages have none.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-ADS-01</td><td>Tab screens shall show a banner at the bottom, above the tab bar; other screens at the top, with the space reserved so the screen does not jump. Both use the full screen width (from version code 6). The first run and the legal pages have none.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-ADS-02</td><td>Closed-testing builds shall show only Google test ads.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-ADS-03</td><td>Before any ad is requested, the app shall run Google's consent check. Users in the EEA, the UK and Switzerland see a consent form on first launch.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-ADS-04</td><td>Refusing consent shall not block any study feature.</td><td>M</td><td>1</td></tr>
@@ -318,7 +318,7 @@
   <tr><td>FR-SET-08</td><td>The subject of a feedback email names &quot;Reviewer Today (EPSO)&quot;, another app of ours. Fixed in version code 3.</td><td>1 and 2</td></tr>
   <tr><td>FR-PRAC-01</td><td>After changing the federal state, the Bookmarks count on the Practice tab still included bookmarks of the former state. Fixed in version code 4.</td><td>1 to 3</td></tr>
   <tr><td>FR-HOME-01</td><td>With a long state name, the streak text ran off the dark card on Home. Fixed in version code 4.</td><td>1 to 3</td></tr>
-  <tr><td>FR-NAV-04</td><td>The state choice text says the test has 3 state questions and that 10 are added, without saying the 3 come from the 10. Both numbers are right; the text will be reworded.</td><td>1 to 4</td></tr>
+  <tr><td>FR-NAV-04</td><td>The state choice text said the test has 3 state questions and that 10 are added, without saying the 3 come from the 10 (tester report). Reworded in version code 5.</td><td>1 to 4</td></tr>
   <tr><td>FR-CONT-02</td><td>Guide updates could not be downloaded before 2026-12-02, because the guide files were not on the website yet. Published since then.</td><td>1 to 3</td></tr>
 </tbody></table></div>
 
@@ -341,6 +341,7 @@
   <tr><td>1.1</td><td>2026-12-01</td><td>Version code 3: FR-AGE-04 late and unclear answers; feedback subject fixed. The ad-free test (FR-REW) moves to version code 5.</td></tr>
   <tr><td>1.2</td><td>2026-12-01</td><td>The ad-free test (FR-REW) is not planned for a version any more; it is decided after production.</td></tr>
   <tr><td>1.3</td><td>2026-12-07</td><td>Version code 4 (1.0.1): streak text and bookmark count fixed; known issue: the 3 vs. 10 wording of the state choice; definition of Your questions says the test picks 3 of the 10.</td></tr>
+  <tr><td>1.4</td><td>2026-12-08</td><td>Version codes 5 (1.0.2) and 6 (1.0.3): state choice text reworded, readable disabled buttons, top banner full width (FR-ADS-01).</td></tr>
 </tbody></table></div>
 
 <div class="foot">
