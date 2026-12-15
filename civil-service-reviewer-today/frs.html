@@ -12,8 +12,8 @@
 <h1>Civil Service Reviewer Today: Functional Requirements Specification</h1>
 
 <p><strong>Product:</strong> Civil Service Reviewer Today (Android)<br>
-<strong>Applies to:</strong> 1.0.0, version code 2 and later (FR-SET-08: version code 3 and later; custom daily goal in FR-SET-01, FR-PRAC-11, FR-RES-03 and the Rate link in FR-SET-05: version code 5 and later; FR-LES-04: version code 6 and later; FR-HOME-03 and FR-PRAC-08 wording: version code 7 and later; FR-ADS-07: version code 9 and later; FR-ADS-08: version code 12 and later; FR-ADS-09: version code 14 and later; FR-AGE-01: version code 16 and later) · package <code>com.civilservicereviewertoday.app</code><br>
-<strong>Document version:</strong> 2.1 · 2026-11-29<br>
+<strong>Applies to:</strong> 1.0.0, version code 2 and later (FR-SET-08: version code 3 and later; custom daily goal in FR-SET-01, FR-PRAC-11, FR-RES-03 and the Rate link in FR-SET-05: version code 5 and later; FR-LES-04: version code 6 and later; FR-HOME-03 and FR-PRAC-08 wording: version code 7 and later; FR-ADS-07: version code 9 and later; FR-ADS-08: version code 12 and later; FR-ADS-09: version code 14 and later; FR-AGE-01: version code 16 and later; the FR-RES-05 score card picture: version code 26 and later; FR-MOCK-11 and FR-RES-06: version code 27 and later; FR-ADS-10: built, hidden until a later version code) · package <code>com.civilservicereviewertoday.app</code><br>
+<strong>Document version:</strong> 2.3 · 2026-12-15<br>
 <strong>Status:</strong> Baseline for closed testing</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/civil-service-reviewer-today/frs.html">https://sventlasic.github.io/civil-service-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
@@ -146,6 +146,7 @@
   <tr><td>FR-MOCK-08</td><td>A saved exam shall be offered on the intro screen as &quot;Resume exam&quot;, naming the level, the question reached and the time left.</td><td>M</td></tr>
   <tr><td>FR-MOCK-09</td><td>When the timer reaches zero the exam shall be submitted automatically.</td><td>M</td></tr>
   <tr><td>FR-MOCK-10</td><td>If the bank has fewer questions than the full format, the exam shall be shortened and the time scaled to match, and the intro shall say so.</td><td>S</td></tr>
+  <tr><td>FR-MOCK-11</td><td><strong>Pacing coach:</strong> the app shall measure, on the phone only, how long the clock ran while each question was on screen (kept when the exam is left and resumed), and show a chip under the progress bar: &quot;On pace&quot;, or &quot;N min behind pace&quot; once the time used is at least a minute more than the answered questions plus the current one are worth at the real exam pace (Professional 190 min / 150, Sub-Professional 160 min / 145, quick exam 55 min / 50).</td><td>S</td></tr>
 </tbody></table></div>
 
 <h3>3.5 Results and review: FR-RES</h3>
@@ -157,7 +158,8 @@
   <tr><td>FR-RES-02</td><td><strong>Review my mistakes</strong> shall list each wrong or unanswered question with the user's answer, the correct answer and the explanation.</td><td>M</td></tr>
   <tr><td>FR-RES-03</td><td>The results screen shall offer to take a new mock exam, to practise the missed questions (a practice set of the questions answered wrong or left blank in that exam), and to go back home.</td><td>S</td></tr>
   <tr><td>FR-RES-04</td><td>Every submitted exam shall appear in <strong>Progress → Mock exam history</strong> with its date and score, and can be reopened.</td><td>M</td></tr>
-  <tr><td>FR-RES-05</td><td>The user shall be able to share a score through the phone's share menu; nothing is sent by the app itself.</td><td>C</td></tr>
+  <tr><td>FR-RES-05</td><td>The user shall be able to share a score through the phone's share menu; nothing is sent by the app itself. <strong>Share my score</strong> shows a preview of a score card picture (score, passing mark, correct count and level, optional subject scores, and the app's name with &quot;Free on Google Play&quot;), made on the phone and shared as an image; if the picture cannot be made or shared, the text share opens instead. The picture has nothing else about the user.</td><td>C</td></tr>
+  <tr><td>FR-RES-06</td><td><strong>Your pacing</strong> (exams taken with FR-MOCK-11) shall show the average time per question for each subject reached, against a line at the real exam pace; up to three slowest questions slower than that pace, with right or wrong; and one tip, in this order: time ran out with blank answers; 3+ questions over 3 minutes with fewer than half right; blank answers; a subject averaging over 1.25 × the pace; 30% or more of the time left; else &quot;Your pacing was good&quot;. Older exams show no pacing card.</td><td>S</td></tr>
 </tbody></table></div>
 
 <h3>3.6 Reviewers (lessons): FR-LES</h3>
@@ -223,6 +225,7 @@
   <tr><td>FR-ADS-07</td><td>The banner slot shall never stay empty until the app restarts: a request with no answer after 30 seconds counts as failed (our own banner shows and the retry takes over), and returning to the app 10 or more minutes after the last ad loaded asks for a fresh ad. Requests stay at least 30 seconds apart.</td><td>M</td></tr>
   <tr><td>FR-ADS-08</td><td>A banner whose screen is covered by another screen shall not request ads: its retry after a failure and its fresh request after a long absence wait until its screen is in front again, then run at once if due.</td><td>M</td></tr>
   <tr><td>FR-ADS-09</td><td>Once a banner has shown a real ad, a refresh that finds no new ad shall leave the current ad on screen; it shall not switch to the house banner or send an extra request. The house banner and the one-minute retry apply only to a banner that has not shown an ad yet.</td><td>M</td></tr>
+  <tr><td>FR-ADS-10</td><td><strong>Support the app</strong> (Settings, and the bottom of an exam result) shall offer one optional rewarded video, started only by the user's tap; when Google reports the reward, no banner is requested for 1 hour, except on the mock exam screen, which keeps its banner (another video adds an hour, at most 3 hours ahead; no video is offered when it would add less than 5 minutes), also after a restart. Meanwhile the bottom slot takes no space and the top slot keeps its height with a thank-you. No video available, or closed early: a short message, ads stay on. The option is hidden when ads may not be requested.</td><td>S</td></tr>
   <tr><td>FR-AGE-01</td><td>At each launch, where an app store age law applies (Google Play Age Signals), the app shall ask Google Play for the user's age range before showing any screen or loading any ad. If Play reports an age range under 18, the app shall show only an adults-only screen and load no ads; if Play asks for verification, the app works and points to the Play Store at most once a day; otherwise the app works as normal. The answer stays on the phone.</td><td>M</td></tr>
 </tbody></table></div>
 
@@ -253,7 +256,7 @@
   <li>Accounts, sync between devices, and leaderboards.</li>
   <li>An iPhone version.</li>
   <li>A landscape layout (Android 16 and newer tablets may still rotate the app).</li>
-  <li>Paid features or ad removal.</li>
+  <li>Paid features or paid ad removal.</li>
 </ul>
 
 <h2>6. Revision history</h2>
@@ -273,6 +276,8 @@
   <tr><td>1.9</td><td>2026-11-19</td><td>Added FR-ADS-08: covered banners do not request ads (from version code 12).</td></tr>
   <tr><td>2.0</td><td>2026-11-28</td><td>Added FR-ADS-09: a failed AdMob refresh keeps the ad on screen instead of the house banner (from version code 14).</td></tr>
   <tr><td>2.1</td><td>2026-11-29</td><td>Added FR-AGE-01: app store age check (California AB 1043) (from version code 16).</td></tr>
+  <tr><td>2.2</td><td>2026-12-14</td><td>FR-RES-05 score card picture; added FR-ADS-10 Support the app (rewarded video, an hour without banners) (from the next version code).</td></tr>
+  <tr><td>2.3</td><td>2026-12-15</td><td>Added FR-MOCK-11 pace chip and FR-RES-06 pacing card (from version code 27); FR-ADS-10 hidden for now.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
