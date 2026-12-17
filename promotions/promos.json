@@ -1,39 +1,55 @@
 {
-  "version": 7,
-  "note": "Shared by all of our apps: our own apps, shown in an app's ad slot when no real ad is available. Each app leaves itself out. Only list our own products. To change: edit this file, raise version by 1, put any new icon (96 x 96 PNG) in icons/, then commit and push. Apps pick up the change from their next launch. Use plain Play Store links: each app adds its own tracking tag when the banner is tapped. Optional showIn: a list of package IDs of the apps that may show this promotion (leave it out to show it in every app); use it to keep a promotion to apps with the same audience, for example Philippine apps only.",
+  "version": 8,
+  "note": "Shared by all of our apps: our own apps, shown in an app's ad slot when no real ad is available. Each app leaves itself out. Only list our own products, and only once they are live on Google Play. To change: edit this file, raise version by 1, put any new icon (96 x 96 PNG) in icons/, then commit and push. Apps pick up the change from their next launch. Use plain Play Store links: each app adds its own tracking tag when the banner is tapped. Optional showIn: a list of package IDs of the apps that may show this promotion (leave it out to show it in every app); use it to keep a promotion to apps with the same audience, for example Philippine apps only. Civil Service and LET show all of our live apps (Sven, 2026-12-17); Civil Service and LET have weight 3, so the closest audience is shown most. HelperHive is no longer promoted (version 8, Sven 2026-12-17: few users), but still shows Civil Service and LET to its own users.",
   "promos": [
-    {
-      "id": "helperhive",
-      "name": "HelperHive",
-      "tagline": "Find household helpers near you",
-      "url": "https://play.google.com/store/apps/details?id=com.helperhive.app",
-      "icon": "helperhive.png",
-      "background": "#0F2D3D",
-      "accent": "#1A9E8F",
-      "weight": 1,
-      "showIn": [
-        "com.helperhive.app",
-        "com.civilservicereviewertoday.app"
-      ]
-    },
     {
       "id": "civilservicereviewertoday",
       "name": "Civil Service Reviewer",
-      "tagline": "Free reviewer for the Civil Service Exam",
+      "tagline": "Free Civil Service Exam reviewer",
       "url": "https://play.google.com/store/apps/details?id=com.civilservicereviewertoday.app",
       "icon": "civilservicereviewertoday.png",
       "background": "#0F2742",
       "accent": "#0F2742",
-      "weight": 1,
+      "weight": 3,
       "showIn": [
         "com.helperhive.app",
-        "com.civilservicereviewertoday.app"
+        "com.civilservicereviewertoday.app",
+        "com.letreviewertoday.app"
+      ]
+    },
+    {
+      "id": "letreviewertoday",
+      "name": "LET Reviewer Today",
+      "tagline": "Free LET reviewer and mock exams",
+      "url": "https://play.google.com/store/apps/details?id=com.letreviewertoday.app",
+      "icon": "letreviewertoday.png",
+      "background": "#1F4D3A",
+      "accent": "#1F4D3A",
+      "weight": 3,
+      "showIn": [
+        "com.helperhive.app",
+        "com.civilservicereviewertoday.app",
+        "com.letreviewertoday.app"
+      ]
+    },
+    {
+      "id": "einbuergerungstest",
+      "name": "German Citizenship",
+      "tagline": "Free citizenship test practice",
+      "url": "https://play.google.com/store/apps/details?id=com.sventlasic.einbuergerungstest",
+      "icon": "einbuergerungstest.png",
+      "background": "#2D55C8",
+      "accent": "#2D55C8",
+      "weight": 1,
+      "showIn": [
+        "com.civilservicereviewertoday.app",
+        "com.letreviewertoday.app"
       ]
     },
     {
       "id": "skybite",
       "name": "Skybite",
-      "tagline": "Six fast arcade scenes. Survive as long as you can",
+      "tagline": "Six fast arcade scenes. Survive!",
       "url": "https://play.google.com/store/apps/details?id=com.sventlasic.skybite",
       "icon": "skybite.png",
       "background": "#0F3D2E",
