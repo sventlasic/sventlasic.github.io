@@ -12,11 +12,11 @@
 <h1>LET Reviewer Today: Functional Requirements Specification</h1>
 
 <p><strong>Product:</strong> LET Reviewer Today (Android)<br>
-<strong>Applies to:</strong> 1.0.9, version code 10 · package <code>com.letreviewertoday.app</code><br>
-<strong>Document version:</strong> 1.3 · 2026-12-14<br>
+<strong>Applies to:</strong> 1.0.11, version code 12 · package <code>com.letreviewertoday.app</code><br>
+<strong>Document version:</strong> 1.4 · 2026-12-16<br>
 <strong>Status:</strong> Baseline for closed testing</p>
 
-<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.9 (10) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
+<blockquote><p>Check that the version at the bottom of <strong>Settings</strong> is 1.0.11 (12) or later. Reading a saved or printed copy? Compare the document version with <a href="https://sventlasic.github.io/let-reviewer-today/frs.html">https://sventlasic.github.io/let-reviewer-today/frs.html</a> before reporting a finding.</p></blockquote>
 
 <h2>1. Introduction</h2>
 
@@ -132,6 +132,7 @@
   <tr><td>FR-HOME-04</td><td>Home shall show a <strong>Start mock exam</strong> button and one card per subject, grouped under General Education, Professional Education and, for Secondary, the major. Tapping a card starts a practice set in that subject.</td><td>M</td></tr>
   <tr><td>FR-HOME-05</td><td>&quot;% done&quot; on a card shall be the share of that subject's questions answered at least once.</td><td>S</td></tr>
   <tr><td>FR-HOME-06</td><td>Below the subjects, Home shall show the number of questions available for the current exam, including downloaded questions once they are in use.</td><td>C</td></tr>
+  <tr><td>FR-HOME-07</td><td>When Google Play reports a newer version (asked once per launch), Home, and no other screen, shall show a thin bar &quot;A new version of the app is available.&quot; with <strong>Update</strong> and a close button. Update opens Google Play's own update dialog; the download runs in the background while the app stays usable (&quot;Downloading the update: N%&quot;; after 20 seconds without progress, a note that it continues once back online), then the bar offers <strong>Restart</strong>, which installs it. The update is never forced and nothing is blocked. Closing the bar hides it for 3 days unless an even newer version appears. If Google Play reports an error for Update or Restart, the app's Google Play page opens. Nothing about the user is sent. Only for the app installed from Google Play, from version code 12.</td><td>S</td></tr>
 </tbody></table></div>
 
 <h3>3.3 Practice: FR-PRAC</h3>
@@ -185,7 +186,7 @@
   <tr><td>FR-RES-06</td><td>The results shall also offer a new mock exam and the way back to Home. With nothing wrong, the two mistake buttons are left out.</td><td>S</td></tr>
   <tr><td>FR-RES-07</td><td>Every submitted exam shall appear in <strong>Progress → Mock exam history</strong> of its exam, newest first, with its kind, date, rating and whether it passed; tapping it reopens its results.</td><td>M</td></tr>
   <tr><td>FR-RES-08</td><td>The history shall show the best score, the points gained since the first exam, and how many were passed.</td><td>C</td></tr>
-  <tr><td>FR-RES-09</td><td>The user shall be able to share a score through the phone's share menu; the app itself sends nothing.</td><td>C</td></tr>
+  <tr><td>FR-RES-09</td><td><strong>Share my score</strong> (a gold button on the results, and the share icon at the top) shall open a preview of a picture of the result: the exam (LET mock, quick or one-test exam), the rating, the 75% passing mark, the number correct and the exam chosen, and for a full or quick exam a switch for the rating per test; app name and &quot;Free on Google Play · no account · works offline&quot; at the bottom; nothing else about the user. <strong>Share picture</strong> opens the phone's share menu with a 1080-pixel-wide picture; if the picture cannot be made, a text share opens instead. The app itself sends nothing.</td><td>C</td></tr>
 </tbody></table></div>
 
 <h3>3.6 Reviewers (lessons): FR-LES</h3>
@@ -268,6 +269,7 @@
   <tr><td>FR-FSA-04</td><td>There shall be none in the first two launches after installing.</td><td>M</td></tr>
   <tr><td>FR-FSA-05</td><td>If none is ready, the user shall continue at once, without waiting. After the ad is closed, the user shall arrive where they were going.</td><td>M</td></tr>
   <tr><td>FR-FSA-06</td><td>There shall be none when leaving the results of an exam on which the app asked for a Google Play rating, so the rating window is never followed by an ad.</td><td>M</td></tr>
+  <tr><td>FR-FSA-07</td><td>There shall be none after the user's first finished mock exam. Exams finished before Reset my progress still count, so a reset does not bring this back.</td><td>M</td></tr>
 </tbody></table></div>
 
 <h3>3.12 Age check: FR-AGE</h3>
@@ -328,6 +330,7 @@
   <tr><td>1.1</td><td>2026-12-07</td><td>Version code 6: KI-01 fixed and FR-CONT-05 added; mock exams follow the 2025 amendment of the table of specifications.</td></tr>
   <tr><td>1.2</td><td>2026-12-08</td><td>Version code 8: Light is the default appearance (FR-SET-02), and the navigation bar follows the appearance. Version code 7 (no FRS change): the top banner on pushed screens uses the adaptive size.</td></tr>
   <tr><td>1.3</td><td>2026-12-14</td><td>Version code 10: no full-screen ad on an exam that asked for a rating (FR-FSA-06). Version code 9 (no FRS change): one top banner shared by the pushed screens; Privacy Policy 1.3.</td></tr>
+  <tr><td>1.4</td><td>2026-12-16</td><td>Version code 12: no full-screen ad after the first finished mock exam (FR-FSA-07), the in-app update bar (FR-HOME-07) and the score picture (FR-RES-09); Privacy Policy 1.4.</td></tr>
 </tbody></table></div>
 
 <div class="foot">
