@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "note": "Shared by all of our apps: our own apps, shown in an app's ad slot when no real ad is available. Each app leaves itself out. Only list our own products, and only once they are live on Google Play. To change: edit this file, raise version by 1, put any new icon (96 x 96 PNG) in icons/, then commit and push. Apps pick up the change from their next launch. Use plain Play Store links: each app adds its own tracking tag when the banner is tapped. Optional showIn: a list of package IDs of the apps that may show this promotion (leave it out to show it in every app); use it to keep a promotion to apps with the same audience, for example Philippine apps only. Civil Service and LET show all of our live apps (Sven, 2026-12-17); Civil Service and LET have weight 3, so the closest audience is shown most. HelperHive is no longer promoted (version 8, Sven 2026-12-17: few users), but still shows Civil Service and LET to its own users.",
   "promos": [
     {
@@ -40,6 +40,20 @@
       "icon": "einbuergerungstest.png",
       "background": "#2D55C8",
       "accent": "#2D55C8",
+      "weight": 1,
+      "showIn": [
+        "com.civilservicereviewertoday.app",
+        "com.letreviewertoday.app"
+      ]
+    },
+    {
+      "id": "auscitizenshiptest",
+      "name": "Aus Citizenship",
+      "tagline": "Free test practice, with Tagalog",
+      "url": "https://play.google.com/store/apps/details?id=com.sventlasic.auscitizenshiptest",
+      "icon": "auscitizenshiptest.png",
+      "background": "#0B6E74",
+      "accent": "#0B6E74",
       "weight": 1,
       "showIn": [
         "com.civilservicereviewertoday.app",
