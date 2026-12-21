@@ -13,8 +13,8 @@
 
 <p><strong>Product:</strong> Einbürgerungstest Heute (Android) · package <code>com.sventlasic.einbuergerungstest</code><br>
 <strong>Applies to:</strong> 1.0.0, version code 1 and later. The <strong>Since</strong> column gives the first version code that has each requirement.<br>
-<strong>Document version:</strong> 1.5 · 2026-12-14<br>
-<strong>Status:</strong> Baseline for closed testing. Requirements marked Later are not in any release.</p>
+<strong>Document version:</strong> 1.6 · 2026-12-21<br>
+<strong>Status:</strong> Live on Google Play since 2026-12-16 (version code 8). Requirements marked Later are not in any release.</p>
 
 <blockquote><p>Reading a saved or printed copy? Check the document version above against <a href="https://sventlasic.github.io/einbuergerungstest-heute/frs.html">https://sventlasic.github.io/einbuergerungstest-heute/frs.html</a> before reporting a finding.</p></blockquote>
 
@@ -120,6 +120,7 @@
   <tr><td>FR-HOME-04</td><td>While no state is chosen, Home shall show a card that opens the state choice.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-HOME-05</td><td>Home shall show the mock test with its number of questions and minutes, the last result if there is one, and <strong>Start mock test</strong>, which opens the mock test start screen.</td><td>M</td><td>1</td></tr>
   <tr><td>FR-HOME-06</td><td>Home shall offer <strong>All 310 in order</strong>, naming the next question, and <strong>Repeat mistakes</strong> with its count. Repeat mistakes shall be disabled when there are none.</td><td>M</td><td>1</td></tr>
+  <tr><td>FR-HOME-07</td><td>When Google Play has a newer version, Home shall show a thin bar with <strong>Update</strong> and an X, never a pop-up and never on another screen. Update opens Google Play's own dialog; the download runs in the background with its progress in the bar, and <strong>Restart</strong> installs it. The X hides the bar for 3 days, or until an even newer version is out. With no progress for 20 seconds the bar says the download continues once the phone is online. If Google Play reports an error, the app's Play Store page opens. Nothing in the app is blocked.</td><td>S</td><td>9</td></tr>
 </tbody></table></div>
 
 <h3>3.3 Practice: FR-PRAC</h3>
@@ -260,6 +261,7 @@
   <tr><td>FR-ADS-10</td><td>A full-screen ad may appear only when leaving the results of a mock test just finished: never before the score, on the way to the mistakes or the missed questions, during a test, or from the history.</td><td>M</td><td>2</td></tr>
   <tr><td>FR-ADS-11</td><td>There shall be no full-screen ad in the first two launches after installing, at most one per mock test, and at least 10 minutes between two. From version code 7, also none after the user's first finished mock test, and none on a test whose results asked for a Play rating.</td><td>M</td><td>2</td></tr>
   <tr><td>FR-ADS-12</td><td>If no full-screen ad is ready, the user shall go on at once without waiting. After closing one, the user shall land on the screen they chose.</td><td>M</td><td>2</td></tr>
+  <tr><td>FR-ADS-13</td><td>The screens opened on top of the tabs shall share one top banner: moving between them (for example mock test, results, mistakes) shall keep the same ad and not ask for a new one.</td><td>S</td><td>9</td></tr>
 </tbody></table></div>
 
 <h3>3.12 Ad-free mock test: FR-REW (not in any release; decided after production)</h3>
@@ -343,6 +345,7 @@
   <tr><td>1.3</td><td>2026-12-07</td><td>Version code 4 (1.0.1): streak text and bookmark count fixed; known issue: the 3 vs. 10 wording of the state choice; definition of Your questions says the test picks 3 of the 10.</td></tr>
   <tr><td>1.4</td><td>2026-12-08</td><td>Version codes 5 (1.0.2) and 6 (1.0.3): state choice text reworded, readable disabled buttons, top banner full width (FR-ADS-01).</td></tr>
   <tr><td>1.5</td><td>2026-12-14</td><td>Version code 7 (1.0.4): no full-screen ad after the first finished mock test or on a test that asked for a rating (FR-ADS-11).</td></tr>
+  <tr><td>1.6</td><td>2026-12-21</td><td>Version code 9 (1.0.6): update bar on Home (FR-HOME-07), one shared top banner (FR-ADS-13).</td></tr>
 </tbody></table></div>
 
 <div class="foot">
